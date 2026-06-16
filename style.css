@@ -1,0 +1,245 @@
+/* --- Estética Ciberseguridad / Cyberpunk Terminal --- */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+:root { 
+    background-color: #0a0c10; 
+    background-image: 
+        radial-gradient(at 50% 0%, rgba(0, 255, 204, 0.05) 0px, transparent 50%),
+        linear-gradient(rgba(18, 24, 38, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 24, 38, 0.4) 1px, transparent 1px);
+    background-size: 100% 100%, 25px 25px, 25px 25px;
+    color: #e2e8f0; 
+    font-family: 'Segoe UI', Roboto, Monaco, monospace; 
+}
+
+/* --- Contenedor Principal Más Fluido --- */
+.game-container { 
+    width: 100%;
+    max-width: 1200px; 
+    min-height: 100vh; 
+    margin: 0 auto; 
+    padding: 20px; 
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+header h1 { 
+    font-size: 2.2rem;
+    color: #00ffcc; 
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+    margin-top: 10px;
+}
+
+/* --- Indicador de Turno Estilo Terminal --- */
+.current-turn {
+    margin: 20px auto; 
+    padding: 12px 45px;
+    border-radius: 4px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    background-color: #111520;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- Grid de Equipos con Paneles de Control --- */
+.teams-grid { 
+    display: flex;
+    justify-content: center;
+    gap: 20px; 
+    margin-bottom: 25px; 
+}
+
+.team-box { 
+    flex: 1;
+    background: rgba(17, 21, 32, 0.8); 
+    border: 1px solid #222e45; 
+    padding: 15px; 
+    border-radius: 6px; 
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.team-box.active { 
+    border-color: #ffd700; 
+    background: rgba(28, 35, 54, 0.9);
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.team-box h3 { 
+    font-size: 1rem; 
+    margin-bottom: 5px; 
+    letter-spacing: 1px;
+}
+.score { font-size: 1.8rem; font-weight: bold; color: #ffd700; }
+.jokers { font-size: 1.1rem; margin-bottom: 8px; }
+
+.attack-btn { 
+    background: #ff4d4d; 
+    color: white; 
+    border: none; 
+    padding: 6px 14px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+.attack-btn:hover:not(:disabled) {
+    background: #ff1a1a;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+}
+.attack-btn:disabled { opacity: 0.15; cursor: not-allowed; }
+
+/* --- TABLERO CON TARJETAS MÁS GRANDES (5 columnas) --- */
+.board { 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    grid-auto-rows: 140px; /* Incrementamos significativamente el alto */
+    gap: 15px; 
+    width: 100%;
+    max-width: 1100px; 
+    margin: 0 auto; 
+    perspective: 1200px; 
+}
+
+/* --- Cartas Mecánicas y Robustas --- */
+.card { 
+    width: 100%;
+    height: 100%;
+    position: relative; 
+    transform-style: preserve-3d; 
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); 
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+.card.flipped { 
+    transform: rotateY(180deg); 
+}
+.card.flipped:hover {
+    transform: rotateY(180deg) translateY(-5px);
+}
+
+.card.matched { 
+    opacity: 0.15; 
+    pointer-events: none; 
+    transform: rotateY(180deg) scale(0.9);
+    filter: grayscale(80%);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    padding: 12px;
+    line-height: 1.3;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+}
+
+/* Reverso de la tarjeta: Aspecto de Cortafuegos / Firewall Cerrado */
+.card-front { 
+    background: linear-gradient(135deg, #111622, #07090e); 
+    color: #1f293d; 
+    border: 2px solid #1f293d; 
+    font-size: 2rem;
+    font-family: monospace;
+    text-shadow: 0 0 5px rgba(31, 41, 61, 0.5);
+}
+.card:hover .card-front {
+    color: #00ffcc;
+    border-color: #00ffcc;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+/* Anverso de la tarjeta (Revelada) */
+.card-back { 
+    transform: rotateY(180deg); 
+    color: white;
+}
+
+/* Tarjetas de Concepto: Estilo Alerta de Sistema */
+.card-back.concept { 
+    background: linear-gradient(135deg, #1f1135, #0f071a); 
+    border: 2px solid #bd00ff; 
+    color: #f5dbff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(189, 0, 255, 0.6);
+    box-shadow: inset 0 0 15px rgba(189, 0, 255, 0.3);
+}
+
+/* Tarjetas de Descripción: Estilo Flujo de Datos Seguro */
+.card-back.desc { 
+    background: linear-gradient(135deg, #051c1c, #020a0a); 
+    border: 2px solid #00ffcc; 
+    color: #e6fffa;
+    font-weight: 500;
+    font-size: 0.85rem; /* Ajustado para que las descripciones largas se lean perfectas */
+    text-shadow: 0 0 5px rgba(0, 255, 204, 0.4);
+    box-shadow: inset 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+/* --- Footer --- */
+.reset-btn { 
+    margin: 25px 0 10px 0; 
+    background: rgba(17, 21, 32, 0.6); 
+    color: #4a5568; 
+    border: 1px solid #1f293d; 
+    padding: 10px 25px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.reset-btn:hover { 
+    border-color: #ff4d4d; 
+    color: #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.2);
+}
+
+/* Adaptabilidad para pantallas más compactas o proyectores */
+@media (max-width: 900px) {
+    .board { 
+        grid-template-columns: repeat(4, 1fr); 
+        grid-auto-rows: 120px;
+    }
+}
+
+@media (max-height: 700px) {
+    .board { grid-auto-rows: 100px; gap: 10px; }
+    header h1 { font-size: 1.6rem; }
+    .card-front { font-size: 1.5rem; }
+    .card-back.concept { font-size: 0.95rem; }
+    .card-back.desc { font-size: 0.75rem; }
+}
